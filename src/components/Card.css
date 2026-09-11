@@ -1,0 +1,31 @@
+.card {
+  width: 250px;
+  padding: 20px;
+  margin: 20px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.card img {
+  width: 80%;
+  height: 200px;
+  object-fit: contain;
+}
+
+.card h2 {
+  font-size: 20px;
+}
+
+.card p {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.card button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}

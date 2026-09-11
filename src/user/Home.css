@@ -1,0 +1,67 @@
+.video {
+    width: 90%;
+    height: 650px;
+    object-fit: cover;
+    display: block;
+    margin-left: 5%;
+}
+
+.body {
+    background-color: #ffffff;
+}
+
+
+.card-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 30px;
+}
+
+#sectxt {
+    font-size: 38px;
+    font-family: "Cormorant Garamond", serif;
+    margin-right: 5%;
+}
+
+img {
+    width: 575px;
+    height: auto;
+}
+
+
+/* Style for Content and photo split */
+.split-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10%;
+    margin-left: 5%;
+    animation: name duration timing-function delay iteration-count direction fill-mode;
+}
+
+.content-side {
+    flex: 1;
+    padding: 40px;
+}
+
+.photo-side {
+    flex: 1;
+    /* Takes up 50% of the width */
+    display: flex;
+    justify-content: center;
+    /* margin-left: 5%; */
+    /* Centers image horizontally */
+}
+
+/* style for shop now button */
+
+.shop_now {
+    text-decoration: none;
+    border: 1px solid black;
+    background-color: black;
+    color: white;
+    border-radius: 2%;
+    width: 100px;
+}
