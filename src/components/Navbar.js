@@ -68,9 +68,12 @@ function Navbar() {
         <li>
           <Link to="/contact">Contact</Link>
         </li>
+
         <li>
-          <Link to="/MyOrders">MyOrders</Link>
+          <Link to="/myorder">MyOrder</Link>
         </li>
+
+       
       </ul>
 
       {/* Right Side */}

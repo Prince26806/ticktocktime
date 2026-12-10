@@ -176,13 +176,23 @@ function Collection() {
         };
 
         try {
+            // GET LOGIN TOKEN
+            const token = localStorage.getItem("token");
+
+            if (!token) {
+                alert("Please login before placing an order.");
+                return;
+            }
+
+            // SEND ORDER REQUEST
             const response = await fetch(
                 "http://localhost:5000/api/orders",
                 {
                     method: "POST",
 
                     headers: {
-                        "Content-Type": "application/json"
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
                     },
 
                     body: JSON.stringify(order)
@@ -199,11 +209,11 @@ function Collection() {
 
             alert("Order placed successfully!");
 
-            // Close modal
+            // CLOSE MODAL
             setSelectedProduct(null);
             setShowOrderForm(false);
 
-            // Reset form
+            // RESET FORM
             setOrderData({
                 customerName: "",
                 email: "",
@@ -217,8 +227,8 @@ function Collection() {
 
         } catch (error) {
             console.log("Order Error:", error);
-
             alert(error.message);
+
         } finally {
             setPlacingOrder(false);
         }
@@ -243,9 +253,7 @@ function Collection() {
     return (
         <div className="collection">
 
-            {/* =====================================
-                HEADING
-            ===================================== */}
+            {/* HEADING */}
 
             <div className="collection-heading">
 
@@ -259,9 +267,7 @@ function Collection() {
 
             </div>
 
-            {/* =====================================
-                SEARCH + CATEGORY
-            ===================================== */}
+            {/* SEARCH + CATEGORY */}
 
             <div className="collection-controls">
 
@@ -303,9 +309,7 @@ function Collection() {
 
             </div>
 
-            {/* =====================================
-                PRODUCTS
-            ===================================== */}
+            {/* PRODUCTS */}
 
             <div className="products-grid">
 
@@ -328,7 +332,6 @@ function Collection() {
                         <div
                             className="product-card"
                             key={product._id}
-
                             onClick={() =>
                                 handleProductClick(product)
                             }
@@ -386,13 +389,10 @@ function Collection() {
 
                                     onClick={(e) => {
                                         e.stopPropagation();
-
                                         handleBuyNow(product);
                                     }}
 
-                                    disabled={
-                                        product.stock <= 0
-                                    }
+                                    disabled={product.stock <= 0}
                                 >
 
                                     {product.stock > 0
@@ -411,21 +411,17 @@ function Collection() {
 
             </div>
 
-            {/* =====================================
-                PRODUCT DETAILS POPUP
-            ===================================== */}
+            {/* PRODUCT DETAILS POPUP */}
 
             {selectedProduct && !showOrderForm && (
 
                 <div
                     className="product-overlay"
-
                     onClick={closeProductDetails}
                 >
 
                     <div
                         className="product-details-modal"
-
                         onClick={(e) =>
                             e.stopPropagation()
                         }
@@ -435,7 +431,6 @@ function Collection() {
 
                         <button
                             className="close-product"
-
                             onClick={closeProductDetails}
                         >
                             ×
@@ -450,12 +445,8 @@ function Collection() {
                                 {selectedProduct.image ? (
 
                                     <img
-                                        src={
-                                            selectedProduct.image
-                                        }
-                                        alt={
-                                            selectedProduct.name
-                                        }
+                                        src={selectedProduct.image}
+                                        alt={selectedProduct.name}
                                     />
 
                                 ) : (
@@ -502,15 +493,11 @@ function Collection() {
 
                                 <button
                                     className="details-buy-btn"
-
                                     disabled={
                                         selectedProduct.stock <= 0
                                     }
-
                                     onClick={() =>
-                                        handleBuyNow(
-                                            selectedProduct
-                                        )
+                                        handleBuyNow(selectedProduct)
                                     }
                                 >
 
@@ -530,9 +517,7 @@ function Collection() {
 
             )}
 
-            {/* =====================================
-                ORDER MODAL
-            ===================================== */}
+            {/* ORDER MODAL */}
 
             {selectedProduct && showOrderForm && (
 
@@ -544,7 +529,6 @@ function Collection() {
 
                         <button
                             className="close-order"
-
                             onClick={closeOrderForm}
                         >
                             ×
@@ -561,12 +545,8 @@ function Collection() {
                             {selectedProduct.image && (
 
                                 <img
-                                    src={
-                                        selectedProduct.image
-                                    }
-                                    alt={
-                                        selectedProduct.name
-                                    }
+                                    src={selectedProduct.image}
+                                    alt={selectedProduct.name}
                                 />
 
                             )}
@@ -589,7 +569,6 @@ function Collection() {
 
                         <form
                             className="order-form"
-
                             onSubmit={handlePlaceOrder}
                         >
 
@@ -599,15 +578,8 @@ function Collection() {
                                 type="text"
                                 name="customerName"
                                 placeholder="Full Name"
-
-                                value={
-                                    orderData.customerName
-                                }
-
-                                onChange={
-                                    handleOrderChange
-                                }
-
+                                value={orderData.customerName}
+                                onChange={handleOrderChange}
                                 required
                             />
 
@@ -617,15 +589,8 @@ function Collection() {
                                 type="email"
                                 name="email"
                                 placeholder="Email"
-
-                                value={
-                                    orderData.email
-                                }
-
-                                onChange={
-                                    handleOrderChange
-                                }
-
+                                value={orderData.email}
+                                onChange={handleOrderChange}
                                 required
                             />
 
@@ -635,15 +600,8 @@ function Collection() {
                                 type="tel"
                                 name="phone"
                                 placeholder="Phone Number"
-
-                                value={
-                                    orderData.phone
-                                }
-
-                                onChange={
-                                    handleOrderChange
-                                }
-
+                                value={orderData.phone}
+                                onChange={handleOrderChange}
                                 required
                             />
 
@@ -652,15 +610,8 @@ function Collection() {
                             <textarea
                                 name="address"
                                 placeholder="Full Address"
-
-                                value={
-                                    orderData.address
-                                }
-
-                                onChange={
-                                    handleOrderChange
-                                }
-
+                                value={orderData.address}
+                                onChange={handleOrderChange}
                                 required
                             />
 
@@ -672,15 +623,8 @@ function Collection() {
                                     type="text"
                                     name="city"
                                     placeholder="City"
-
-                                    value={
-                                        orderData.city
-                                    }
-
-                                    onChange={
-                                        handleOrderChange
-                                    }
-
+                                    value={orderData.city}
+                                    onChange={handleOrderChange}
                                     required
                                 />
 
@@ -688,15 +632,8 @@ function Collection() {
                                     type="text"
                                     name="state"
                                     placeholder="State"
-
-                                    value={
-                                        orderData.state
-                                    }
-
-                                    onChange={
-                                        handleOrderChange
-                                    }
-
+                                    value={orderData.state}
+                                    onChange={handleOrderChange}
                                     required
                                 />
 
@@ -708,15 +645,8 @@ function Collection() {
                                 type="text"
                                 name="pincode"
                                 placeholder="Pincode"
-
-                                value={
-                                    orderData.pincode
-                                }
-
-                                onChange={
-                                    handleOrderChange
-                                }
-
+                                value={orderData.pincode}
+                                onChange={handleOrderChange}
                                 required
                             />
 
@@ -728,15 +658,8 @@ function Collection() {
 
                             <select
                                 name="paymentMethod"
-
-                                value={
-                                    orderData.paymentMethod
-                                }
-
-                                onChange={
-                                    handleOrderChange
-                                }
-
+                                value={orderData.paymentMethod}
+                                onChange={handleOrderChange}
                                 className="payment-select"
                             >
 
@@ -772,9 +695,7 @@ function Collection() {
 
                             <button
                                 type="submit"
-
                                 className="place-order-btn"
-
                                 disabled={placingOrder}
                             >
 
@@ -797,4 +718,3 @@ function Collection() {
 }
 
 export default Collection;
-

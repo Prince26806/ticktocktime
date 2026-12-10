@@ -13,12 +13,12 @@ import Orders from "./admin/Orders";
 import CategoryProducts from "./admin/Category/CategoryProducts";
 import Login from "./user/Login";
 import Register from "./user/Register";
-import MyOrders from "./user/MyOrders";
 import { useEffect, useState } from "react";
 import Loader from "./components/Loader";
 
 import AdminLogin from "./admin/AdminLogin";
 import AdminRegister from "./admin/AdminRegister";
+import MyOrder from "./user/MyOrder";
 
 
 
@@ -103,17 +103,16 @@ function App() {
                         </>
                     }
                 />
-
-                <Route
-                    path="/MyOrders"
+                <Route path="/MyOrder"
                     element={
                         <>
-                            <Navbar />
-                            <MyOrders />
-                            <Footer />
+                        <Navbar />
+                        <MyOrder />
+                        <Footer />
                         </>
                     }
-                />
+                    />
+                
 
 
                 {/* Admin Authentication */}
