@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import "./Collection.css";
+import API_URL from "../config";
 
 function Collection() {
     // =====================================
@@ -38,7 +39,7 @@ function Collection() {
     // =====================================
 
     useEffect(() => {
-        fetch("http://localhost:5000/api/products")
+        fetch(`${API_URL}/api/products`)
             .then((response) => {
                 if (!response.ok) {
                     throw new Error("Failed to fetch products");
@@ -186,7 +187,7 @@ function Collection() {
 
             // SEND ORDER REQUEST
             const response = await fetch(
-                "http://localhost:5000/api/orders",
+                `${API_URL}/api/orders`,
                 {
                     method: "POST",
 
