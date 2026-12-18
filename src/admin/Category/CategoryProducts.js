@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import "./CategoryProducts.css";
+import API_URL from "../../config";
 
-const API_URL = "http://localhost:5000/api/products";
+const P_URL = "http://localhost:5000/api/products";
 
 function CategoryProducts() {
     const { category } = useParams();
@@ -20,7 +21,7 @@ function CategoryProducts() {
             setLoading(true);
 
             const response = await fetch(
-                `${API_URL}/category/${category}`
+                `${P_URL}/category/${category}`
             );
 
             const data = await response.json();
