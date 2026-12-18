@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
 import "./ManageProducts.css";
 import { useNavigate } from "react-router-dom";
+import API_URL from "../config";
 
-const API_URL = "http://localhost:5000/api/products";
+const PRODUCT_API = `${API_URL}/api/products`;
 
 const emptyProduct = {
     name: "",
@@ -37,7 +38,7 @@ function ManageProducts() {
 
             setFetching(true);
 
-            const response = await fetch(API_URL);
+            const response = await fetch(PRODUCT_API);
 
             const data = await response.json();
 
@@ -100,8 +101,8 @@ function ManageProducts() {
 
         try {
             const url = editingId
-                ? `${API_URL}/${editingId}`
-                : API_URL;
+                ? `${PRODUCT_API}/${editingId}`
+                : PRODUCT_API;
 
             const method = editingId ? "PUT" : "POST";
 
@@ -215,7 +216,7 @@ function ManageProducts() {
         try {
 
             const response = await fetch(
-                `http://localhost:5000/api/products/${id}`,
+                `${API_URL}/api/products/${id}`,
                 {
                     method: "DELETE"
                 }

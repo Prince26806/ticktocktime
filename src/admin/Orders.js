@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import "./Orders.css";
 import { useNavigate } from "react-router-dom";
-
+import API_URL from "../config";
 function Orders() {
     const navigate = useNavigate();
 
@@ -15,7 +15,7 @@ function Orders() {
     const getOrders = async () => {
         try {
             const response = await fetch(
-                "http://localhost:5000/api/orders"
+               `${API_URL}/api/orders`
             );
 
             if (!response.ok) {
@@ -49,7 +49,7 @@ function Orders() {
     const updateStatus = async (id, status) => {
         try {
             const response = await fetch(
-                `http://localhost:5000/api/orders/${id}`,
+                `${API_URL}/api/orders/${id}`,
                 {
                     method: "PUT",
                     headers: {
