@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./AdminDashboard.css";
-
+import API_URL from "../config";
 function AdminDashboard() {
     const navigate = useNavigate();
 
@@ -16,7 +16,7 @@ function AdminDashboard() {
     // ================= FETCH PRODUCTS =================
 
     useEffect(() => {
-        fetch("http://localhost:5000/api/products")
+        fetch(`${API_URL}/api/products`)
             .then((response) => response.json())
             .then((data) => {
                 if (Array.isArray(data)) {
@@ -33,7 +33,7 @@ function AdminDashboard() {
     // ================= FETCH ORDERS =================
 
     useEffect(() => {
-        fetch("http://localhost:5000/api/orders")
+        fetch(`${API_URL}/api/orders`)
             .then((response) => response.json())
             .then((data) => {
                 if (Array.isArray(data)) {
@@ -55,7 +55,7 @@ function AdminDashboard() {
 
     // =================Fetch Total Customers ================
     useEffect(() => {
-        fetch("http://localhost:5000/api/orders")
+        fetch(`${API_URL}/api/orders`)
             .then((response) => response.json())
             .then((data) => {
                 const orderData = Array.isArray(data)
